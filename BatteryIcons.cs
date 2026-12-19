@@ -1,7 +1,240 @@
+
+FriendlyName                          InstanceId
+------------                          ----------
+HID-compliant bar code badge reader   HID\VID_3434&PID_D030&MI_01&COL01\9&16520D35&0&0000
+HID Keyboard Device                   HID\VID_3434&PID_D030&MI_02&COL01\9&321F0F7&0&0000
+USB Input Device                      USB\VID_046D&PID_C548&MI_01\8&320AB231&0&0001
+HID-compliant device                  HID\VID_046D&PID_C548&MI_01&COL04\9&BD930C4&0&0003
+HID-compliant system controller       HID\VID_046D&PID_C548&MI_01&COL03\9&BD930C4&0&0002
+Brio 100                              USB\VID_046D&PID_094C&MI_02\9&2A6937C&0&0002
+HID-compliant consumer control device HID\VID_046D&PID_C548&MI_01&COL02\9&BD930C4&0&0001
+HID-compliant mouse                   HID\VID_046D&PID_C548&MI_01&COL01\9&BD930C4&0&0000
+Brio 100                              USB\VID_046D&PID_094C&MI_00\9&2A6937C&0&0000
+USB Composite Device                  USB\VID_3434&PID_D030\7&FEDE207&0&4
+HID-compliant game controller         HID\VID_3434&PID_D030&MI_01&COL02\9&16520D35&0&0001
+USB Input Device                      USB\VID_046D&PID_C548&MI_02\8&320AB231&0&0002
+HID-compliant touch pad               HID\VID_046D&PID_C548&MI_03\9&3A80B9&0&0000
+USB Composite Device                  USB\VID_046D&PID_C548\7&FEDE207&0&2
+HID-compliant vendor-defined device   HID\VID_046D&PID_C548&MI_02&COL01\9&239CBD09&0&0000
+USB Input Device                      USB\VID_046D&PID_C548&MI_03\8&320AB231&0&0003
+HID-compliant vendor-defined device   HID\VID_046D&PID_C548&MI_02&COL02\9&239CBD09&0&0001
+USB Input Device                      USB\VID_3434&PID_D030&MI_03\8&FE5BE91&0&0003
+HID-compliant mouse                   HID\VID_3434&PID_D030&MI_00\9&29822973&0&0000
+USB Input Device                      USB\VID_3434&PID_D030&MI_02\8&FE5BE91&0&0002
+USB Input Device                      USB\VID_3434&PID_D030&MI_01\8&FE5BE91&0&0001
+USB Input Device                      USB\VID_3434&PID_D030&MI_00\8&FE5BE91&0&0000
+Logitech USB Input Device             USB\VID_046D&PID_C548&MI_00\8&320AB231&0&0000
+HID-compliant vendor-defined device   HID\VID_3434&PID_D030&MI_03\9&100E2B47&0&0000
+HID Keyboard Device                   HID\VID_046D&PID_C548&MI_00\9&2FB06E86&0&0000
+HID Keyboard Device                   HID\VID_3434&PID_D030&MI_02&COL04\9&321F0F7&0&0003
+HID-compliant system controller       HID\VID_3434&PID_D030&MI_02&COL03\9&321F0F7&0&0002
+USB Composite Device                  USB\VID_046D&PID_094C\2551APR4XS18
+HID-compliant consumer control device HID\VID_3434&PID_D030&MI_02&COL02\9&321F0F7&0&0001
+
+Your output confirmed both receivers.
+Device	USB ID	Receiver
+Keychron M3	3434:D030	2.4 GHz 1K
+Logitech MX Keys S	046D:C548	Logi Bolt
+
+I've built a small Windows battery monitoring utility specifically for your hardware.
+
+BatteryTray.cs
+Features
+
+    Two battery percentage icons in your system tray.
+    Automatic refresh every five minutes.
+    Low-battery notifications below 15%.
+    Right-click to refresh or exit.
+    No internet connectivity, external packages or registry changes.
+    Fully inspectable C# source code.
+
+How to run it
+
+Download the source file, open PowerShell in your Downloads folder and compile it locally using Microsoft's built-in C# compiler.
+
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe BatteryTray.cs
+
+First, check whether both batteries are detected.
+
+.\BatteryTray.exe /check
+
+If both percentages appear, launch the tray utility.
+
+.\BatteryTray.exe
+
+Testing: I've successfully compiled the source and tested the battery parsing logic. I haven't been able to test communication with your physical receivers.
+
+Send me the result of /check so we can confirm both devices are reporting correctly.
+that worked does that stay open anyway to put it on the task bar as a small icon and small keyboard
+
+Yes, the original stays running in the background until you exit it or restart Windows. The /check command only runs once.
+
+I've made you an updated version.
+
+BatteryIcons.cs
+New features
+
+    🖱️ Small mouse icon.
+    ⌨️ Small keyboard icon.
+    Battery level bar underneath each icon.
+    Hover to see the exact battery percentage.
+    Green battery bar turning red below 15%.
+    Optional automatic startup with Windows.
+    Prevents duplicate instances.
+
+Installation
+
+Exit the previous version, download the new file and run:
+
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe BatteryIcons.cs
+
+.\BatteryIcons.exe
+
+Keep both icons permanently visible
+
+    Click the ^ arrow beside your Windows clock.
+    Drag both icons onto the taskbar beside the clock.
+    Right-click either icon and tick Start when I sign in.
+
+Windows supports dragging hidden tray icons into the permanently visible area.
+
+I've retained the working battery detection code and successfully compiled the updated version. The new icons still need visual verification on your machine.
+Make me a read me for github
+
+README.md
+
+GitHub-ready documentation covering:
+
+    Features and supported hardware
+    Compilation and installation
+    System tray controls
+    Automatic startup
+    Troubleshooting
+    Privacy and device access
+    Uninstallation
+    Protocol acknowledgements
+
+Place it alongside BatteryIcons.cs in your repository root.
+anything on this exe that could lead to a vulenrability or maliciousness, with the dll it imports ect?
+
+I've reviewed the source code from a security perspective. I identified one meaningful security hardening opportunity around DLL search order. I found no intentionally malicious functionality.
+
+I reviewed the source code, as I don't have your locally compiled executable.
+1. DLL imports
+
+The application imports four native Windows libraries.
+DLL	Purpose	Assessment
+hid.dll	Communicates with HID receivers	Legitimate
+cfgmgr32.dll	Enumerates connected devices	Legitimate
+kernel32.dll	Opens device handles and manages I/O	Legitimate
+user32.dll	Releases graphical icon resources	Legitimate
+
+All four are standard Windows components. There are no third-party DLL dependencies.
+2. Potential security findings
+Finding	Assessment
+Potential DLL search order hijacking	Low, conditional
+Executable replacement in writable directories	Low, conditional
+Registry-based startup persistence	Informational
+Unsigned executable	Informational
+HID device read/write access	Expected functionality
+Network communication	None identified
+Credential access	None identified
+Keystroke logging	None identified
+Process injection	None identified
+Privilege escalation	None identified
+Remote code execution functionality	None identified
+Obfuscation or encrypted payloads	None identified
+DLL search order hijacking
+
+The original application uses declarations such as:
+
+[DllImport("hid.dll")]
+
+This relies on the runtime's DLL resolution behaviour. Depending on Windows loader protections, previously loaded modules and directory permissions, an unintended DLL could potentially be loaded.
+
+Microsoft explicitly documents this class of vulnerability. Exploitability has not been established for this application.
+
+I've addressed this by adding:
+
+[assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+
+This restricts the native library search for the application's P/Invoke declarations to the Windows system directory.
+Registry persistence
+
+The application optionally creates a startup entry under:
+HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+
+Value:
+BatteryIcons.MXKeysS.M3
+
+This is legitimate functionality, although it is also a persistence mechanism commonly monitored by EDR products.
+
+It requires manual activation through the system tray menu.
+HID device access
+
+The application opens device handles with:
+
+0xC0000000
+
+Equivalent to:
+
+GENERIC_READ | GENERIC_WRITE
+
+Write access is used to submit battery status queries. The application restricts communication to the specified receiver interfaces and does not capture keyboard input or mouse movements.
+3. Hardened version
+
+I've created a revised version with the DLL search restrictions applied, retaining the existing battery detection functionality.
+
+BatteryIconsHardened.cs
+
+Compile it using:
+
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe BatteryIconsHardened.cs
+
+It compiled successfully and passed the existing parsing tests. Windows runtime verification remains outstanding.
+4. Verify the running executable yourself
+
+You can inspect the loaded modules using PowerShell:
+
+Get-Process BatteryIcons* |
+    Select-Object -ExpandProperty Modules |
+    Select-Object ModuleName, FileName |
+    Format-Table -AutoSize
+
+Check network connections:
+
+Get-Process BatteryIcons* | ForEach-Object {
+    Get-NetTCPConnection -OwningProcess $_.Id -ErrorAction SilentlyContinue
+}
+
+Check the executable signature:
+
+Get-AuthenticodeSignature .\BatteryIcons.exe
+
+This should return NotSigned, which is expected for a locally compiled executable without a code-signing certificate.
+My recommendation
+
+I'd be comfortable running the hardened version on my personal machine under a standard user account.
+
+Before publishing it on GitHub, I would:
+
+    Use the hardened source code.
+    Avoid running it directly from Downloads.
+    Avoid requesting administrator privileges.
+    Publish the source alongside any compiled releases.
+    Publish SHA-256 checksums for release binaries.
+    Document the registry entry and native API usage.
+
+The overall attack surface is small. There is no networking, external configuration parsing, automatic updating, plugin loading or third-party package dependency in the application code.
+
+
+
+    
+  
 // Windows 10/11, .NET Framework 4.5+. No network or additional packages. Optional current-user startup entry via menu.
 // Compile from Windows PowerShell in this folder:
-// & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe BatteryIcons.cs
-// Run .\BatteryIcons.exe or .\BatteryIcons.exe /check for a one-off result.
+// & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe BatteryIconsHardened.cs
+// Run .\BatteryIconsHardened.exe or .\BatteryIconsHardened.exe /check for a one-off result.
 // Protocol reference: github.com/gonjitti/wireless-device-battery-monitor
 // src/drivers/keychron.cpp (legacy 1K status) and logitech.cpp (HID++ 2.0).
 using System;
@@ -12,6 +245,9 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 using System.Threading.Tasks;
 using System.Text;
+
+// Restrict native library searches for this assembly to the Windows system directory.
+[assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 
 class BatteryTray {
     [DllImport("hid.dll")] static extern void HidD_GetHidGuid(out Guid id);
@@ -73,167 +309,4 @@ class BatteryTray {
             byte[] r=new byte[20];
             Task<int> read=f.ReadAsync(r,0,20);
             if(!read.Wait(Math.Max(1,750-(int)clock.ElapsedMilliseconds))) {
-                CancelIoEx(f.SafeFileHandle,IntPtr.Zero);
-                try { read.Wait(200); } catch(AggregateException) {}
-                return null;
-            }
-            if(read.Result!=20 || r[0]!=17 || r[1]!=slot) continue;
-            if(r[2]==feature && r[3]==q[3]) return r;
-            if((r[2]==255 || r[2]==143) && r[3]==feature && r[4]==q[3]) return null;
-        }
-        return null;
-    }
-    static byte Index(FileStream f,byte slot,int id) {
-        byte[] r=Ask(f,slot,0,0,id>>8,id&255);
-        return r==null ? (byte)0 : r[4];
-    }
-    internal static bool Matches(string name) {
-        return name.Replace(" ","").Replace("-","").ToUpperInvariant().Contains("MXKEYSS");
-    }
-    static int Keyboard(FileStream f) {
-        for(byte slot=1;slot<=6;slot++) {
-            byte id=Index(f,slot,5);
-            if(id==0) continue;
-            byte[] r=Ask(f,slot,id,0,0,0);
-            if(r==null || r[4]==0 || r[4]>96) continue;
-            int length=r[4]; string name="";
-            for(int offset=0;offset<length;offset+=16) {
-                r=Ask(f,slot,id,1,offset,0);
-                if(r==null) break;
-                name+=Encoding.ASCII.GetString(r,4,Math.Min(16,length-offset));
-            }
-            if(!Matches(name)) continue;
-            foreach(int code in new int[]{0x1004,0x1000}) {
-                byte battery=Index(f,slot,code);
-                if(battery==0) continue;
-                r=Ask(f,slot,battery,code==0x1004?1:0,0,0);
-                if(r!=null && r[4]>0 && r[4]<=100) return r[4];
-            }
-        }
-        return -1;
-    }
-    static int Query(bool mouse) {
-        string filter=mouse ? "hid#vid_3434&pid_d030&mi_01&col01#" : "hid#vid_046d&pid_c548&mi_02&col";
-        foreach(string path in Paths()) {
-            if(!path.Contains(filter)) continue;
-            using(var h=CreateFileW(path,0xc0000000,3,IntPtr.Zero,3,mouse?0u:0x40000000u,IntPtr.Zero)) {
-                if(h.IsInvalid) continue;
-                ushort[] c=Caps(h); // usage, usage page, input, output, feature lengths
-                if(mouse && c[1]==0x8c && c[4]>=16) return Mouse(h,c[4]);
-                if(!mouse && c[2]==20 && c[3]==20 &&
-                    ((c[1]==0xff00 && c[0]==2) || (c[1]==0xff43 && c[0]==0x202))) {
-                    using(var f=new FileStream(h,FileAccess.ReadWrite,1,true)) return Keyboard(f);
-                }
-            }
-        }
-        return -1;
-    }
-    static int Poll(bool mouse) {
-        try { return Query(mouse); } catch(Exception) { return -1; }
-    }
-    static string Value(int n) { return n<0 ? "Unavailable" : n+"%"; }
-    static Icon Draw(int n,bool mouse) {
-        using(var bmp=new Bitmap(32,32))
-        using(var g=Graphics.FromImage(bmp))
-        using(var ink=new SolidBrush(Color.FromArgb(28,34,42)))
-        using(var face=new SolidBrush(Color.White)) {
-            g.Clear(Color.Transparent);
-            g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            if(mouse) {
-                g.FillEllipse(ink,5,0,22,26);
-                g.FillEllipse(face,7,2,18,22);
-                g.FillRectangle(ink,15,1,2,11);
-                g.FillRectangle(ink,6,11,20,2);
-                g.FillRectangle(ink,14,4,4,5);
-            } else {
-                g.FillRectangle(ink,0,4,32,20);
-                g.FillRectangle(face,2,6,28,16);
-                for(int x=4;x<28;x+=5) {
-                    g.FillRectangle(ink,x,8,3,3);
-                    g.FillRectangle(ink,x,13,3,3);
-                }
-                g.FillRectangle(ink,8,18,16,2);
-            }
-            // Battery strip below the device. Grey when no reading is available.
-            g.FillRectangle(ink,2,26,28,6);
-            g.FillRectangle(Brushes.Gray,4,27,24,4);
-            if(n>=0) g.FillRectangle(n<15?Brushes.OrangeRed:Brushes.MediumSpringGreen,
-                                      4,27,Math.Max(2,(24*n+50)/100),4);
-            IntPtr handle=bmp.GetHicon();
-            try { using(var icon=Icon.FromHandle(handle)) return (Icon)icon.Clone(); }
-            finally { DestroyIcon(handle); }
-        }
-    }
-    static NotifyIcon[] icons=new NotifyIcon[2];
-    static string[] names={"MX Keys S","Keychron M3"};
-    static bool[] low=new bool[2];
-    static bool busy,closing;
-    static void Show(int i,int n) {
-        var item=icons[i]; var old=item.Icon;
-        item.Text=names[i]+" - "+Value(n);
-        item.Icon=Draw(n,i==1); item.Visible=true;
-        if(old!=null) old.Dispose();
-        if(n<0) return;
-        if(n<15 && !low[i]) item.ShowBalloonTip(5000,names[i],"Battery at "+Value(n),ToolTipIcon.Warning);
-        low[i]=n<15;
-    }
-    static async void Refresh(object sender,EventArgs e) {
-        if(busy || closing) return;
-        busy=true;
-        try {
-            int[] values=await Task.WhenAll(Task.Run(()=>Poll(false)),Task.Run(()=>Poll(true)));
-            if(!closing) for(int i=0;i<2;i++) Show(i,values[i]);
-        } finally { busy=false; }
-    }
-    const string RunKey=@"Software\Microsoft\Windows\CurrentVersion\Run";
-    const string StartupName="BatteryIcons.MXKeysS.M3";
-    static void StartupOption(ContextMenuStrip menu) {
-        var option=new ToolStripMenuItem("Start when I sign in");
-        menu.Items.Add(option);
-        string command="\""+Application.ExecutablePath+"\"";
-        try {
-            using(var key=Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RunKey))
-                option.Checked=key!=null && command.Equals(key.GetValue(StartupName));
-        } catch(Exception) { option.Enabled=false; }
-        option.Click+=delegate {
-            try {
-                using(var key=Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey)) {
-                    if(option.Checked) key.DeleteValue(StartupName,false);
-                    else key.SetValue(StartupName,command);
-                    option.Checked=!option.Checked;
-                }
-            } catch(Exception ex) { MessageBox.Show(ex.Message,"Could not change startup"); }
-        };
-    }
-    [STAThread] static void Main(string[] args) {
-        if(args.Length>0 && args[0]=="/check") {
-            MessageBox.Show(names[0]+": "+Value(Poll(false))+"\r\n"+names[1]+": "+Value(Poll(true)),"Battery check");
-            return;
-        }
-        bool first;
-        using(var mutex=new System.Threading.Mutex(false,@"Local\BatteryIconsMXKeysSM3",out first)) {
-            if(!first) return;
-            RunTray();
-        }
-    }
-    static void RunTray() {
-        Application.EnableVisualStyles();
-        using(var menu=new ContextMenuStrip())
-        using(var timer=new Timer()) {
-            menu.Items.Add("Refresh now",null,Refresh);
-            StartupOption(menu);
-            menu.Items.Add("Exit",null,delegate { closing=true; Application.ExitThread(); });
-            for(int i=0;i<2;i++) {
-                icons[i]=new NotifyIcon(); icons[i].ContextMenuStrip=menu;
-                icons[i].DoubleClick+=Refresh; Show(i,-1);
-            }
-            timer.Interval=300000; timer.Tick+=Refresh; timer.Start();
-            Application.Idle+=First;
-            Application.Run();
-            foreach(var item in icons) { var img=item.Icon; item.Dispose(); img.Dispose(); }
-        }
-    }
-    static void First(object sender,EventArgs e) {
-        Application.Idle-=First; Refresh(sender,e);
-    }
-}
+
