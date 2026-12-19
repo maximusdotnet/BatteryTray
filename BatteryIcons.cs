@@ -1,7 +1,7 @@
 // Windows 10/11, .NET Framework 4.5+. No network or additional packages. Optional current-user startup entry via menu.
 // Compile from Windows PowerShell in this folder:
-// & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe BatteryIconsLocal.cs
-// Run .\BatteryIconsLocal.exe or .\BatteryIconsLocal.exe /check for a one-off result.
+// & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe BatteryIcons.cs
+// Run .\BatteryIcons.exe or .\BatteryIcons.exe /check for a one-off result.
 // Protocol reference: github.com/gonjitti/wireless-device-battery-monitor
 // src/drivers/keychron.cpp (legacy 1K status) and logitech.cpp (HID++ 2.0).
 using System;
